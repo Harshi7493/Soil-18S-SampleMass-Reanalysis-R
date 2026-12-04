@@ -1,0 +1,5 @@
+step	ASVs	reads	pct_reads
+All ASVs (chimera-free)	6190	6769415	100
+Domain = Eukaryota	4312	4271148	63.1
++ Supergroup assigned	2974	4047857	59.8
++ not Streptophyta (final)	2947	3278043	48.4
