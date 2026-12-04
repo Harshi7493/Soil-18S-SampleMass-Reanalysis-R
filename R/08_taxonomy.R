@@ -89,3 +89,74 @@ tax_tbl %>%
   summarise(ASVs = n(), reads = sum(reads), .groups = "drop") %>%
   arrange(desc(reads)) %>%
   print(n = 25)
+
+
+
+
+
+
+
+
+# =============================================================================
+# 08b_domain_check.R — confirm the Domain of each ASV (Eukaryota / Bacteria / Archaea)
+# Full PR2 (all domains) but only down to Division: few labels, low memory.
+# =============================================================================
+
+library(here)
+library(tidyverse)
+library(dada2)
+library(Biostrings)
+
+rds_dir <- here("output", "rds")
+ref_dir <- here("data", "reference")
+dom_dir <- file.path(rds_dir, "taxonomy_chunks_domain")
+dir.create(dom_dir, showWarnings = FALSE)
+
+ref_file <- file.path(ref_dir, "pr2_version_5.0.0_SSU_dada2.fasta.gz")
+dom_ref  <- file.path(ref_dir, "pr2_v5.0.0_dada2_all_division.fasta.gz")
+
+# --- 1. Build the all-domain reference, down to Division (once) -------------------
+if (!file.exists(dom_ref)) {
+  ref <- readDNAStringSet(ref_file)
+  lev <- str_split(names(ref), ";") %>% map(~ .x[.x != ""])
+  print(table(map_chr(lev, 1)))                                   # sequences per Domain
+  names(ref) <- map_chr(lev, ~ paste0(paste(head(.x, 3), collapse = ";"), ";"))
+  writeXStringSet(ref, dom_ref, compress = TRUE)
+  rm(ref, lev); invisible(gc())
+}
+cat("Distinct labels in reference:", n_distinct(fasta.index(dom_ref)$desc), "\n")
+
+# --- 2. Classify in chunks of 500 --------------------------------------------------------
+seqtab.nochim <- readRDS(file.path(rds_dir, "seqtab_nochim.rds"))
+seqs   <- getSequences(seqtab.nochim)
+chunks <- split(seqs, ceiling(seq_along(seqs) / 500))
+
+set.seed(100)
+for (k in seq_along(chunks)) {
+  f <- file.path(dom_dir, sprintf("chunk_%02d.rds", k))
+  if (file.exists(f)) next
+  t0 <- Sys.time()
+  tx <- assignTaxonomy(chunks[[k]], dom_ref, taxLevels = c("Domain", "Supergroup", "Division"),
+                       minBoot = 50, multithread = TRUE)
+  saveRDS(tx, f)
+  message(sprintf("Chunk %d/%d done, %.1f min", k, length(chunks),
+                  as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+  rm(tx); invisible(gc())
+}
+
+dom <- do.call(rbind, map(file.path(dom_dir, sprintf("chunk_%02d.rds", seq_along(chunks))), readRDS))
+stopifnot(identical(rownames(dom), seqs))
+saveRDS(dom, file.path(rds_dir, "taxa_pr2_domain.rds"))
+
+# --- 3. Compare with the family-level result ------------------------------------------
+taxa <- readRDS(file.path(rds_dir, "taxa_pr2_family.rds"))
+
+check <- tibble(domain     = dom[, "Domain"],
+                euk_named  = !is.na(taxa[, "Supergroup"]),        # named in Step 14?
+                reads      = colSums(seqtab.nochim)) %>%
+  group_by(domain, euk_named) %>%
+  summarise(ASVs = n(), reads = sum(reads), .groups = "drop") %>%
+  mutate(pct_reads = round(100 * reads / sum(reads), 1))
+
+write_tsv(check, here("output", "tables", "08b_domain_check.tsv"))
+print(check)

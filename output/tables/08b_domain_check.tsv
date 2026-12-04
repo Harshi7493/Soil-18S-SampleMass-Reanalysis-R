@@ -1,0 +1,13 @@
+domain	euk_named	ASVs	reads	pct_reads
+Archaea	FALSE	8	37120	0.5
+Archaea	TRUE	1	19671	0.3
+Bacteria	FALSE	611	717879	10.6
+Bacteria	TRUE	529	1261859	18.6
+Eukaryota	FALSE	1338	223291	3.3
+Eukaryota	TRUE	2974	4047857	59.8
+Eukaryota:apic	FALSE	1	7	0
+Eukaryota:mito	FALSE	8	52	0
+Eukaryota:plas	FALSE	2	7	0
+Eukaryota:plas	TRUE	4	25	0
+NA	FALSE	447	273133	4
+NA	TRUE	267	188514	2.8
