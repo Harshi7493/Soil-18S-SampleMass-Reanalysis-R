@@ -1,0 +1,15 @@
+Group,SizeRange_um,AvgSize_um,SizeRank,meta_grp,Notes
+Fungi_Basidiomycota,2–8,10,2,micro,"Basidiomycota hyphae and spores, hyphal width ~2–8 µm"
+Fungi_Mucoromycota,2–8,12,3,micro,"Zygomycetes, filamentous soil fungi"
+Fungi_Ascomycota,2–8,100,4,micro,"Filamentous hyphae of Ascomycota fungi, typical hyphal diameters ~2–8 µm"
+Fungi_unidentified,NA,NA,5,micro,NA
+Protists_Oomycota,10–50,10,6,micro,Oomycota
+Protists_Rhizaria,10–100,10,7,micro,Small Cercozoa/Rhizaria protists
+Protists_Amoebozoa,10–500,20,7,micro,"Amoebae, including Amoeba proteus, size varies ~10–500 µm"
+Nematoda,400–1000,700,11,meso,"Soil nematodes, slender and 0.4–1 mm long"
+Arthropoda_Arachnida,200–1000,700,12,meso,"Oribatid mites and similar, mesofauna"
+Arthropoda_Protura,500–1000,800,13,meso,"Minute hexapods, soil inhabitants"
+Arthropoda_Collembola,500–2000,1500,14,meso,"Springtails, 1–2 mm common size"
+Annelida_Enchytraeidae,NA,3000,15,meso,NA
+Arthropoda_Insecta,5000–15000,10000,16,macro,"Soil insects, e.g., ants, termites, beetle larvae, 5–15 mm"
+Annelida_Lumbricidae&others,NA,20000,19,macro,NA
