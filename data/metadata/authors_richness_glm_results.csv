@@ -1,0 +1,43 @@
+Group,Slope,Std_Error,CI_low,CI_high,P_value,SizeRange_um,AvgSize_um,SizeRank,Notes,meta_grp,Significance,SignifLabel,Group_clean2,Group_Label_raw,Group_Label,y
+Fungi_Basidiomycota,0.003592287481746867,0.013237765490110175,-0.02235538468461236,0.029545207676315844,0.7861090838735916,2–8,10,2,"Basidiomycota hyphae and spores, hyphal width ~2–8 µm",micro,Not Significant,,Fungi: Basidiomycota,"Fungi: Basidiomycota
+~10 µm","Fungi: Basidiomycota
+~10 µm",14
+Fungi_Mucoromycota,0.005745830983517281,0.01866164756826848,-0.03083529880837894,0.04234364333900049,0.7581621079743418,2–8,12,3,"Zygomycetes, filamentous soil fungi",micro,Not Significant,,Fungi: Mucoromycota,"Fungi: Mucoromycota
+~12 µm","Fungi: Mucoromycota
+~12 µm",13
+Fungi_Ascomycota,0.013204512657984085,0.011886045879474784,-0.010087375122291364,0.036511947152806735,0.2666003749398693,2–8,100,4,"Filamentous hyphae of Ascomycota fungi, typical hyphal diameters ~2–8 µm",micro,Not Significant,,Fungi: Ascomycota,"Fungi: Ascomycota
+~100 µm","Fungi: Ascomycota
+~100 µm",12
+Fungi_unidentified,-0.012430411355613454,0.011721714732303655,-0.035414965627858314,0.010539909014771764,0.28893531037521114,NA,NA,5,NA,micro,Not Significant,,Fungi: unidentified,"Fungi: unidentified
+~NA µm","Fungi: unidentified
+~NA µm",11
+Protists_Oomycota,0.010026154345125052,0.03166755089481923,-0.05206422907586489,0.07220037398430178,0.7515421576948523,10–50,10,6,Oomycota,micro,Not Significant,,Protists: Oomycota,"Protists: Oomycota
+~10 µm","Protists: Oomycota
+~10 µm",10
+Protists_Rhizaria,-0.02409881164584542,0.009021080472893534,-0.041789473154739055,-0.006424481607819,0.007553813826766646,10–100,10,7,Small Cercozoa/Rhizaria protists,micro,Significant,**,Protists: Rhizaria,"Protists: Rhizaria
+~10 µm","Protists: Rhizaria
+~10 µm",9
+Protists_Amoebozoa,-0.00741418542579045,0.011941418231940663,-0.030826830258358397,0.015989646244345578,0.5346787094362864,10–500,20,7,"Amoebae, including Amoeba proteus, size varies ~10–500 µm",micro,Not Significant,,Protists: Amoebozoa,"Protists: Amoebozoa
+~20 µm","Protists: Amoebozoa
+~20 µm",8
+Nematoda,0.05843755138039726,0.016121808695357627,0.026893758634917535,0.09010718483200403,2.892393521357767e-4,400–1000,700,11,"Soil nematodes, slender and 0.4–1 mm long",meso,Significant,***,Nematoda,"Nematoda
+~700 µm","Nematoda
+~700 µm",7
+Arthropoda_Arachnida,0.056560472748875164,0.023687779949038278,0.010237690556582897,0.10314633289392347,0.016951915216584658,200–1000,700,12,"Oribatid mites and similar, mesofauna",meso,Significant,*,Arthropoda: Arachnida,"Arthropoda: Arachnida
+~700 µm","Arthropoda: Arachnida
+~700 µm",6
+Arthropoda_Protura,0.061092176513411284,0.051746145815732135,-0.03993320252547498,0.1634732746896213,0.23775646568781747,500–1000,800,13,"Minute hexapods, soil inhabitants",meso,Not Significant,,Arthropoda: Protura,"Arthropoda: Protura
+~800 µm","Arthropoda: Protura
+~800 µm",5
+Arthropoda_Collembola,0.08093691490022158,0.026893030501826704,0.02842916970550378,0.13392697255574987,0.002616031473691557,500–2000,1500,14,"Springtails, 1–2 mm common size",meso,Significant,**,Arthropoda: Collembola,"Arthropoda: Collembola
+~1500 µm","Arthropoda: Collembola
+~1500 µm",4
+Annelida_Enchytraeidae,0.03178075229796599,0.035341644711311515,-0.03741267389571192,0.10130462841065388,0.368522853993919,NA,3000,15,NA,meso,Not Significant,,Annelida: Enchytraeidae,"Annelida: Enchytraeidae
+~3000 µm","Annelida: Enchytraeidae
+~3000 µm",3
+Arthropoda_Insecta,0.08740618133641051,0.025014808929887177,0.038571145869857985,0.13669096128059374,4.7552483011272244e-4,5000–15000,10000,16,"Soil insects, e.g., ants, termites, beetle larvae, 5–15 mm",macro,Significant,***,Arthropoda: Insecta,"Arthropoda: Insecta
+~10000 µm","Arthropoda: Insecta
+~10000 µm",2
+Annelida_Lumbricidae&others,0.05482249507567784,0.039705954090805184,-0.022769002519343187,0.13313097406880775,0.16736746979674777,NA,20000,19,NA,macro,Not Significant,,Annelida: Lumbricidae&others,"Annelida: Lumbricidae&others
+~20000 µm","Annelida: Lumbricidae&others
+~20000 µm",1
