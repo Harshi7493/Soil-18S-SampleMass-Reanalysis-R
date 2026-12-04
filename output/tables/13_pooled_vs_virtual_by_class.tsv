@@ -1,0 +1,13 @@
+metric	class	pct_diff	ci_low	ci_high	p
+q0	micro	-25.8	-33.9	-16.8	3.6e-7
+q0	meso	-15.8	-26.6	-3.4	0.014
+q0	macro	-16.5	-32.9	3.9	0.11
+q0	all groups	-21.1	-27.3	-14.3	1.6e-8
+q1	micro	-10.6	-15.8	-5.1	2.2e-4
+q1	meso	-6.2	-12.4	0.4	0.065
+q1	macro	-4.9	-14.2	5.4	0.34
+q1	all groups	-8.1	-11.7	-4.3	3.8e-5
+q2	micro	-4.9	-7.9	-1.7	0.0026
+q2	meso	-2	-5.2	1.4	0.25
+q2	macro	-2.2	-6.9	2.8	0.39
+q2	all groups	-3.2	-5.2	-1.2	0.0022
